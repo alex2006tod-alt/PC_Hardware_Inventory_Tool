@@ -1,0 +1,38 @@
+# CMake / Build Outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Compiled Binaries & Objects
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.ilk
+
+# Qt Creator & IDEs
+CMakeLists.txt.user*
+*.autosave
+.idea/
+.vs/
+.vscode/
+
+# Runtime / Test Data
+test_inventory.csv
+test_inventory.json
+test_controller.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local planning roadmap
+ROADMAP.md
