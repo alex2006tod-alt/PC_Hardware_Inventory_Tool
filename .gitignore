@@ -1,30 +1,48 @@
 # CMake / Build Outputs
 build/
+out/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
 Makefile
 *.cmake
 !CMakeLists.txt
+*.ninja
+.ninja_*
+compile_commands.json
+Testing/
+*_autogen/
 
 # Compiled Binaries & Objects
 *.o
 *.obj
+*.a
+*.lib
 *.exe
 *.dll
 *.so
 *.dylib
 *.pdb
 *.ilk
+*.exp
 
 # Qt Creator & IDEs
 CMakeLists.txt.user*
+*.pro.user*
 *.autosave
+.qtc_clangd/
+.cache/
 .idea/
 .vs/
 .vscode/
 
 # Runtime / Test Data
+inventory.csv
+inventory.json
+inventoryJ.json
+inventory_export.csv
+inventory_export.json
+inventory_test.csv
 test_inventory.csv
 test_inventory.json
 test_controller.json

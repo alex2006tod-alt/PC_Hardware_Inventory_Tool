@@ -14,7 +14,7 @@ private:
     void saveToFile() const;
 
 public:
-    JSONRepository(const QString& filename);
+    explicit JSONRepository(const QString& filename);
 
     void addItem(const Item& item) override;
     void removeItem(const QString& name) override;

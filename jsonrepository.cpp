@@ -1,8 +1,10 @@
 #include "jsonrepository.h"
+
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QJsonArray>
+#include <algorithm>
 
 JSONRepository::JSONRepository(const QString& filename) : filename(filename) {
     loadFromFile();
@@ -12,23 +14,46 @@ void JSONRepository::loadFromFile() {
     items.clear();
 
     QFile file(filename);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return;
+    }
 
-    QByteArray data = file.readAll();
+    const QByteArray data = file.readAll();
     file.close();
 
-    QJsonDocument doc = QJsonDocument::fromJson(data);
-    QJsonArray array = doc.array();
+    QJsonParseError parseError;
+    const QJsonDocument doc = QJsonDocument::fromJson(data, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !doc.isArray()) {
+        return;
+    }
 
+    const QJsonArray array = doc.array();
     for (const QJsonValue& val : array) {
-        QJsonObject obj = val.toObject();
+        if (!val.isObject()) {
+            continue;
+        }
+        const QJsonObject obj = val.toObject();
+        const QJsonValue nameVal = obj.value(QStringLiteral("name"));
+        if (!nameVal.isString()) {
+            continue;
+        }
+        const QString name = nameVal.toString();
+        if (name.trimmed().isEmpty()) {
+            continue;
+        }
+
+        const int quantity = obj.value(QStringLiteral("quantity")).toInt(-1);
+        const double price = obj.value(QStringLiteral("price")).toDouble(-1.0);
+        if (quantity < 0 || price < 0.0) {
+            continue;
+        }
+
         items.emplace_back(
-            obj["name"].toString(),
-            obj["type"].toString(),
-            obj["quantity"].toInt(),
-            obj["price"].toDouble()
-            );
+            name,
+            obj.value(QStringLiteral("type")).toString(),
+            quantity,
+            price
+        );
     }
 }
 
@@ -36,18 +61,17 @@ void JSONRepository::saveToFile() const {
     QJsonArray array;
     for (const Item& item : items) {
         QJsonObject obj;
-        obj["name"] = item.getName();
-        obj["type"] = item.getType();
-        obj["quantity"] = item.getQuantity();
-        obj["price"] = item.getPrice();
+        obj[QStringLiteral("name")] = item.getName();
+        obj[QStringLiteral("type")] = item.getType();
+        obj[QStringLiteral("quantity")] = item.getQuantity();
+        obj[QStringLiteral("price")] = item.getPrice();
         array.append(obj);
     }
 
-    QJsonDocument doc(array);
+    const QJsonDocument doc(array);
     QFile file(filename);
     if (file.open(QIODevice::WriteOnly | QIODevice::Text)) {
         file.write(doc.toJson());
-        file.close();
     }
 }
 
@@ -57,19 +81,22 @@ void JSONRepository::addItem(const Item& item) {
 }
 
 void JSONRepository::removeItem(const QString& name) {
-    items.erase(std::remove_if(items.begin(), items.end(),
-                               [&](const Item& i) { return i.getName() == name; }), items.end());
-    saveToFile();
+    auto newEnd = std::remove_if(items.begin(), items.end(),
+                                 [&name](const Item& i) { return i.getName() == name; });
+    if (newEnd != items.end()) {
+        items.erase(newEnd, items.end());
+        saveToFile();
+    }
 }
 
 void JSONRepository::updateItem(const Item& item) {
-    for (auto& i : items) {
-        if (i.getName() == item.getName()) {
-            i = item;
-            break;
+    for (auto& existing : items) {
+        if (existing.getName() == item.getName()) {
+            existing = item;
+            saveToFile();
+            return;
         }
     }
-    saveToFile();
 }
 
 std::vector<Item> JSONRepository::getAllItems() const {

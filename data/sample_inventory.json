@@ -1,0 +1,86 @@
+[
+  {
+    "name": "AMD Ryzen 7 7800X3D",
+    "type": "CPU",
+    "quantity": 12,
+    "price": 389.99
+  },
+  {
+    "name": "Intel Core i7-14700K",
+    "type": "CPU",
+    "quantity": 9,
+    "price": 374.99
+  },
+  {
+    "name": "AMD Ryzen 5 7600X",
+    "type": "CPU",
+    "quantity": 22,
+    "price": 209.99
+  },
+  {
+    "name": "NVIDIA GeForce RTX 4070 Super",
+    "type": "GPU",
+    "quantity": 8,
+    "price": 599.99
+  },
+  {
+    "name": "AMD Radeon RX 7800 XT",
+    "type": "GPU",
+    "quantity": 11,
+    "price": 489.99
+  },
+  {
+    "name": "NVIDIA GeForce RTX 4090",
+    "type": "GPU",
+    "quantity": 3,
+    "price": 1699.99
+  },
+  {
+    "name": "G.Skill Trident Z5 32GB DDR5-6000",
+    "type": "RAM",
+    "quantity": 28,
+    "price": 114.99
+  },
+  {
+    "name": "Corsair Vengeance 64GB DDR5-5600",
+    "type": "RAM",
+    "quantity": 15,
+    "price": 189.99
+  },
+  {
+    "name": "Samsung 990 Pro 2TB NVMe",
+    "type": "SSD",
+    "quantity": 34,
+    "price": 169.99
+  },
+  {
+    "name": "WD Black SN850X 1TB NVMe",
+    "type": "SSD",
+    "quantity": 42,
+    "price": 89.99
+  },
+  {
+    "name": "Corsair RM850x 850W 80+ Gold",
+    "type": "PSU",
+    "quantity": 19,
+    "price": 139.99
+  },
+  {
+    "name": "Seasonic Focus GX-1000 1000W",
+    "type": "PSU",
+    "quantity": 7,
+    "price": 179.99
+  },
+  {
+    "name": "ASUS ROG Strix B650E-F Gaming WiFi",
+    "type": "Motherboard",
+    "quantity": 14,
+    "price": 259.99
+  },
+  {
+    "name": "Noctua NH-D15 chromax.black",
+    "type": "Cooler",
+    "quantity": 25,
+    "price": 119.95
+  }
+]

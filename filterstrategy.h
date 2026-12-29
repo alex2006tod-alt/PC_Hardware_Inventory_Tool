@@ -14,21 +14,21 @@ public:
 class FilterByType : public FilterStrategy {
     QString type;
 public:
-    FilterByType(const QString& type);
+    explicit FilterByType(const QString& type);
     std::vector<Item> filter(const std::vector<Item>& items) const override;
 };
 
 class FilterByMinQuantity : public FilterStrategy {
     int minQuantity;
 public:
-    FilterByMinQuantity(int min);
+    explicit FilterByMinQuantity(int min);
     std::vector<Item> filter(const std::vector<Item>& items) const override;
 };
 
 class FilterByMaxPrice : public FilterStrategy {
     double maxPrice;
 public:
-    FilterByMaxPrice(double max);
+    explicit FilterByMaxPrice(double max);
     std::vector<Item> filter(const std::vector<Item>& items) const override;
 };
 

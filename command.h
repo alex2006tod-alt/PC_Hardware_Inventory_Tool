@@ -3,7 +3,6 @@
 
 #include "item.h"
 #include "repository.h"
-#include <memory>
 
 class Command {
 public:

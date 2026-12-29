@@ -8,7 +8,7 @@ QString Item::getType() const { return type; }
 int Item::getQuantity() const { return quantity; }
 double Item::getPrice() const { return price; }
 
-void Item::setName(const QString& n) { name = n; }
-void Item::setType(const QString& t) { type = t; }
-void Item::setQuantity(int q) { quantity = q; }
-void Item::setPrice(double p) { price = p; }
+void Item::setName(const QString& name) { this->name = name; }
+void Item::setType(const QString& type) { this->type = type; }
+void Item::setQuantity(int quantity) { this->quantity = quantity; }
+void Item::setPrice(double price) { this->price = price; }

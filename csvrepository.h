@@ -3,6 +3,7 @@
 
 #include "repository.h"
 #include <QString>
+#include <vector>
 
 class CSVRepository : public Repository {
 private:
@@ -13,7 +14,7 @@ private:
     void saveToFile() const;
 
 public:
-    CSVRepository(const QString& filename);
+    explicit CSVRepository(const QString& filename);
 
     void addItem(const Item& item) override;
     void removeItem(const QString& name) override;
