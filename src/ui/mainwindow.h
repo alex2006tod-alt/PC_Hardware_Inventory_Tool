@@ -1,8 +1,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "controller.h"
-#include "repository.h"
+#include "controller/controller.h"
+#include "repository/repository.h"
 
 #include <QComboBox>
 #include <QDoubleSpinBox>

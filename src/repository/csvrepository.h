@@ -1,11 +1,11 @@
-#ifndef JSONREPOSITORY_H
-#define JSONREPOSITORY_H
+#ifndef CSVREPOSITORY_H
+#define CSVREPOSITORY_H
 
-#include "repository.h"
+#include "repository/repository.h"
 #include <QString>
 #include <vector>
 
-class JSONRepository : public Repository {
+class CSVRepository : public Repository {
 private:
     QString filename;
     std::vector<Item> items;
@@ -14,7 +14,7 @@ private:
     void saveToFile() const;
 
 public:
-    explicit JSONRepository(const QString& filename);
+    explicit CSVRepository(const QString& filename);
 
     void addItem(const Item& item) override;
     void removeItem(const QString& name) override;
@@ -22,4 +22,5 @@ public:
     std::vector<Item> getAllItems() const override;
 };
 
-#endif // JSONREPOSITORY_H
+#endif // CSVREPOSITORY_H
+

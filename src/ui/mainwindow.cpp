@@ -1,7 +1,7 @@
-#include "mainwindow.h"
-#include "csvrepository.h"
-#include "filterstrategy.h"
-#include "jsonrepository.h"
+#include "ui/mainwindow.h"
+#include "controller/filterstrategy.h"
+#include "repository/csvrepository.h"
+#include "repository/jsonrepository.h"
 
 #include <QAbstractItemView>
 #include <QAction>

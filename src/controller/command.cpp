@@ -1,4 +1,4 @@
-#include "command.h"
+#include "controller/command.h"
 
 AddCommand::AddCommand(Repository& repo, const Item& item)
     : repo(repo), item(item) {}

@@ -1,7 +1,7 @@
-#include "controller.h"
-#include "csvrepository.h"
-#include "jsonrepository.h"
-#include "mainwindow.h"
+#include "controller/controller.h"
+#include "repository/csvrepository.h"
+#include "repository/jsonrepository.h"
+#include "ui/mainwindow.h"
 
 #include <QApplication>
 #include <QColor>

@@ -1,9 +1,9 @@
 #ifndef CONTROLLER_H
 #define CONTROLLER_H
 
-#include "command.h"
-#include "filterstrategy.h"
-#include "repository.h"
+#include "controller/command.h"
+#include "controller/filterstrategy.h"
+#include "repository/repository.h"
 
 #include <QString>
 #include <memory>

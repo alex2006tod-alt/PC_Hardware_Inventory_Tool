@@ -1,4 +1,4 @@
-#include "item.h"
+#include "model/item.h"
 
 Item::Item(const QString& name, const QString& type, int quantity, double price)
     : name(name), type(type), quantity(quantity), price(price) {}

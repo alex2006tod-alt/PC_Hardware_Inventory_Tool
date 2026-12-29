@@ -96,6 +96,23 @@ classDiagram
     Controller ..> FilterStrategy : applies
 ```
 
+## Project Structure
+
+```text
+├── .github/workflows/ci.yml   # Linux (ASan) & Windows CI
+├── CMakeLists.txt             # InventoryCore, InventoryApp & Qt6::Test targets
+├── data/
+│   └── sample_inventory.json  # First-launch sample hardware dataset
+├── src/
+│   ├── main.cpp               # CLI parsing, theme setup & sample seeding
+│   ├── model/                 # Item domain entity
+│   ├── repository/            # Repository interface, CSV & JSON backends
+│   ├── controller/            # Controller, Undo/Redo Commands & Filter strategies
+│   └── ui/                    # MainWindow Qt 6 Widgets GUI
+└── tests/
+    └── tests.cpp              # Automated Qt6::Test unit test suite
+```
+
 ## Build, Run & Test
 
 ### Prerequisites

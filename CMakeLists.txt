@@ -13,30 +13,30 @@ find_package(Qt6 REQUIRED COMPONENTS Core Widgets Test)
 # Core library shared by app & tests
 # -------------------------------
 add_library(InventoryCore STATIC
-    item.cpp
-    item.h
-    repository.h
-    csvrepository.cpp
-    csvrepository.h
-    jsonrepository.cpp
-    jsonrepository.h
-    command.cpp
-    command.h
-    controller.cpp
-    controller.h
-    filterstrategy.cpp
-    filterstrategy.h
+    src/model/item.cpp
+    src/model/item.h
+    src/repository/repository.h
+    src/repository/csvrepository.cpp
+    src/repository/csvrepository.h
+    src/repository/jsonrepository.cpp
+    src/repository/jsonrepository.h
+    src/controller/command.cpp
+    src/controller/command.h
+    src/controller/controller.cpp
+    src/controller/controller.h
+    src/controller/filterstrategy.cpp
+    src/controller/filterstrategy.h
 )
 target_link_libraries(InventoryCore PUBLIC Qt6::Core)
-target_include_directories(InventoryCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(InventoryCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 # -------------------------------
 # Main GUI application
 # -------------------------------
 add_executable(InventoryApp
-    main.cpp
-    mainwindow.cpp
-    mainwindow.h
+    src/main.cpp
+    src/ui/mainwindow.cpp
+    src/ui/mainwindow.h
 )
 target_link_libraries(InventoryApp PRIVATE InventoryCore Qt6::Widgets)
 set_target_properties(InventoryApp PROPERTIES WIN32_EXECUTABLE TRUE)
@@ -55,7 +55,7 @@ add_custom_command(TARGET InventoryApp POST_BUILD
 # -------------------------------
 enable_testing()
 
-add_executable(tests tests.cpp)
+add_executable(tests tests/tests.cpp)
 target_link_libraries(tests PRIVATE InventoryCore Qt6::Test)
 
 add_test(NAME AllTests COMMAND tests)

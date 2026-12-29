@@ -6,11 +6,11 @@
 #include <memory>
 #include <vector>
 
-#include "controller.h"
-#include "csvrepository.h"
-#include "filterstrategy.h"
-#include "item.h"
-#include "jsonrepository.h"
+#include "controller/controller.h"
+#include "controller/filterstrategy.h"
+#include "model/item.h"
+#include "repository/csvrepository.h"
+#include "repository/jsonrepository.h"
 
 class InventoryTests : public QObject {
     Q_OBJECT

@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'
@@ -32,7 +32,7 @@ jobs:
         with:
           version: '6.8.3'
           target: desktop
-          cached: true
+          cache: true
 
       - name: Install Qt 6 (Windows)
         if: runner.os == 'Windows'
@@ -41,7 +41,7 @@ jobs:
           version: '6.8.3'
           target: desktop
           arch: win64_msvc2022_64
-          cached: true
+          cache: true
 
       - name: Configure CMake (Linux + ASan)
         if: runner.os == 'Linux'

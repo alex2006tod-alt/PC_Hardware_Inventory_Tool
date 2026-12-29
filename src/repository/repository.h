@@ -1,7 +1,7 @@
 #ifndef REPOSITORY_H
 #define REPOSITORY_H
 
-#include "item.h"
+#include "model/item.h"
 #include <vector>
 
 class Repository {

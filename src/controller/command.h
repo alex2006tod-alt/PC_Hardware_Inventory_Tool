@@ -1,8 +1,8 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
-#include "item.h"
-#include "repository.h"
+#include "model/item.h"
+#include "repository/repository.h"
 
 class Command {
 public:

@@ -1,4 +1,4 @@
-#include "jsonrepository.h"
+#include "repository/jsonrepository.h"
 
 #include <QFile>
 #include <QJsonArray>

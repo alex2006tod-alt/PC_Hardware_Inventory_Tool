@@ -1,7 +1,7 @@
 #ifndef FILTERSTRATEGY_H
 #define FILTERSTRATEGY_H
 
-#include "item.h"
+#include "model/item.h"
 #include <vector>
 #include <memory>
 
